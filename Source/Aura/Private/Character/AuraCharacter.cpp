@@ -3,7 +3,9 @@
 
 #include "Character/AuraCharacter.h"
 
+#include "AbilitySystemComponent.h"
 #include "GameFramework/CharacterMovementComponent.h"
+#include "Player/AuraPlayerState.h"
 
 
 // Sets default values
@@ -21,22 +23,25 @@ AAuraCharacter::AAuraCharacter()
 	
 }
 
-// Called when the game starts or when spawned
-void AAuraCharacter::BeginPlay()
+void AAuraCharacter::PossessedBy(AController* NewController)
 {
-	Super::BeginPlay();
+	Super::PossessedBy(NewController);
+	InitAbilityActorInfo();
+}
+
+void AAuraCharacter::OnRep_PlayerState()
+{
+	Super::OnRep_PlayerState();
+	InitAbilityActorInfo();
 	
 }
 
-// Called every frame
-void AAuraCharacter::Tick(float DeltaTime)
+void AAuraCharacter::InitAbilityActorInfo()
 {
-	Super::Tick(DeltaTime);
-}
-
-// Called to bind functionality to input
-void AAuraCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInputComponent)
-{
-	Super::SetupPlayerInputComponent(PlayerInputComponent);
+	AAuraPlayerState* AuraPlayerState=GetPlayerState<AAuraPlayerState>();
+	check(AuraPlayerState);
+	AuraPlayerState->GetAbilitySystemComponent()->InitAbilityActorInfo(AuraPlayerState,this);
+	AbilitySystemComponent=AuraPlayerState->GetAbilitySystemComponent();
+	AttributeSet=AuraPlayerState->GetAttributeSet();
 }
 
