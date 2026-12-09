@@ -15,14 +15,6 @@ class UGameplayEffect;
 class USphereComponent;
 
 UENUM(BlueprintType)
-enum class EEffectType:uint8
-{
-	Instant,
-	Duration,
-	Infinite
-};
-
-UENUM(BlueprintType)
 enum class EEffectApplicationPolicy:uint8
 {
 	ApplyOnBeginOverlap,
@@ -53,8 +45,6 @@ public:
 protected:
 	
 	virtual void BeginPlay() override;
-	UPROPERTY(EditAnywhere,Category="Effect Type")
-	EEffectType EffectType=EEffectType::Instant;
 	
 	UPROPERTY(EditAnywhere,Category="Applied Effects")
 	EEffectApplicationPolicy InstantEffectApplicationPolicy=EEffectApplicationPolicy::DoNotApply;

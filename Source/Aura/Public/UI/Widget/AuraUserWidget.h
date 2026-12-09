@@ -7,6 +7,7 @@
 #include "AuraUserWidget.generated.h"
 
 
+struct FUIWidgetRow;
 /**
  * 
  */
@@ -19,6 +20,7 @@ public:
 	void SetWidgetController(UObject* InWidgetController);
 	UPROPERTY(BlueprintReadOnly)
 	TObjectPtr<UObject> WidgetController;
+
 	
 protected:
 	UFUNCTION(BlueprintImplementableEvent)

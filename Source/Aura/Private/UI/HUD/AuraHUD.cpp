@@ -21,7 +21,7 @@ UOverlayWidgetController* AAuraHUD::GetOverlayWidgetController(const FWidgetCont
 
 void AAuraHUD::InitOverlay(APlayerController* PC, APlayerState* PS, UAbilitySystemComponent* ASC, UAttributeSet* AS)
 {
-	checkf(OverlayWidgetClass,TEXT("Overlay为初始化"));
+	checkf(OverlayWidgetClass,TEXT("Overlay未初始化"));
 	checkf(OverlayWidgetControllerClass,TEXT("OverlayController未初始化"));
 	
 	UUserWidget* Widget=CreateWidget<UUserWidget>(GetWorld(),OverlayWidgetClass);
